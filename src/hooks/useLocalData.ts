@@ -1,0 +1,1 @@
+import{useEffect,useState}from'react';export function useLocalData<T>(key:string,initial:T){const[value,setValue]=useState<T>(()=>{try{const saved=localStorage.getItem(`sb-${key}`);return saved?JSON.parse(saved) as T:initial}catch{return initial}});useEffect(()=>{localStorage.setItem(`sb-${key}`,JSON.stringify(value))},[key,value]);return[value,setValue] as const}
